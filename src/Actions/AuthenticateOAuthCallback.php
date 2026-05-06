@@ -6,6 +6,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Routing\Pipeline;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
@@ -61,7 +62,7 @@ class AuthenticateOAuthCallback implements AuthenticatesOAuthCallback
     /**
      * Handle the authentication of the user.
      */
-    public function authenticate(string $provider, ProviderUser $providerAccount): SocialstreamResponse|RedirectResponse
+    public function authenticate(string $provider, ProviderUser $providerAccount): SocialstreamResponse|RedirectResponse|Response
     {
         // If the user is authenticated, link the provider to the authenticated user.
         if ($user = auth()->user()) {
@@ -151,7 +152,7 @@ class AuthenticateOAuthCallback implements AuthenticatesOAuthCallback
     /**
      * Authenticate the given user and return a login response.
      */
-    protected function login(Authenticatable $user, mixed $account, string $provider, ProviderUser $providerAccount): SocialstreamResponse|RedirectResponse
+    protected function login(Authenticatable $user, mixed $account, string $provider, ProviderUser $providerAccount): SocialstreamResponse|RedirectResponse|Response
     {
         $this->updatesConnectedAccounts->update($user, $account, $provider, $providerAccount);
 
